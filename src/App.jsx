@@ -221,7 +221,7 @@ function App() {
                     onChange={(e) => setEditTaskData({ ...editTaskData, status: e.target.value })}
                     className="edit-input"
                   >
-                    <option value="TODO">TODO</option>
+                    <option value="PENDING">PENDING</option>
                     <option value="IN_PROGRESS">IN_PROGRESS</option>
                     <option value="COMPLETED">COMPLETED</option>
                   </select>
