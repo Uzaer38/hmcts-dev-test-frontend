@@ -1,42 +1,332 @@
 #root {
-  max-width: 1280px;
+  max-width: 800px;
   margin: 0 auto;
   padding: 2rem;
   text-align: center;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+.task-container {
+  background: #ffffff;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  color: #333;
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
+@media (prefers-color-scheme: dark) {
+  .task-container {
+    background: #1a1a1a;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
+.task-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 2rem;
+}
+
+.task-input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: border-color 0.2s;
+}
+
+.task-input:focus {
+  outline: none;
+  border-color: #646cff;
+}
+
+.add-button {
+  background-color: #646cff;
+  color: white;
+  border: none;
+  font-weight: 600;
+}
+
+.add-button:hover {
+  background-color: #535bf2;
+}
+
+.task-form-container {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 2rem;
+  background: #f9f9f9;
+  border-radius: 8px;
+  text-align: left;
+  border: 1px solid #ddd;
+  overflow: hidden;
+}
+
+@media (prefers-color-scheme: dark) {
+  .task-form-container {
+    background: #2a2a2a;
+    border-color: #444;
   }
 }
 
-.card {
-  padding: 2em;
+.form-header {
+  display: flex;
+  align-items: center;
+  padding: 10px 15px;
+  cursor: pointer;
+  gap: 10px;
 }
 
-.read-the-docs {
+.title-group {
+  flex: 1;
+  margin: 0;
+}
+
+.title-input, .title-input-placeholder {
+  background-color: #f0f0f0 !important;
+  border-color: #ccc !important;
+  cursor: pointer;
+}
+
+.title-input-placeholder {
   color: #888;
+  display: flex;
+  align-items: center;
+  user-select: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .title-input, .title-input-placeholder {
+    background-color: #333 !important;
+    border-color: #555 !important;
+    color: #eee;
+  }
+  
+  .title-input-placeholder {
+    color: #aaa;
+  }
+}
+
+.expand-toggle {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  color: #666;
+  cursor: pointer;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s;
+}
+
+.form-body {
+  padding: 0 15px 15px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 15px;
+}
+
+textarea.task-input {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.task-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.task-description {
+  font-size: 0.9rem;
+  color: #666;
+  margin: 4px 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  .task-description {
+    color: #aaa;
+  }
+}
+
+.task-due-date {
+  font-size: 0.8rem;
+  color: #888;
+  margin: 2px 0;
+}
+
+.status-badge {
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.status-badge.todo { background: #eee; color: #666; }
+.status-badge.in_progress { background: #d9edf7; color: #31708f; }
+.status-badge.completed { background: #dff0d8; color: #3c763d; }
+
+.edit-mode-expanded {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.edit-row {
+  display: flex;
+  gap: 10px;
+}
+
+.edit-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 5px;
+}
+
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.task-item {
+  background: #fcfcfc;
+  margin-bottom: 12px;
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid #eee;
+  transition: all 0.2s ease;
+}
+
+@media (prefers-color-scheme: dark) {
+  .task-item {
+    background: #242424;
+    border-color: #333;
+  }
+}
+
+.task-item:hover {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.task-item.completed {
+  opacity: 0.7;
+}
+
+.task-item.completed .task-title {
+  text-decoration: line-through;
+  color: #888;
+}
+
+.view-mode {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.task-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.task-checkbox {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.task-title {
+  font-size: 1.1rem;
+  text-align: left;
+  word-break: break-word;
+}
+
+.task-actions {
+  display: flex;
+  gap: 8px;
+  margin-left: 16px;
+}
+
+.edit-mode {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.edit-input {
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 2px solid #646cff;
+  font-size: 1rem;
+}
+
+.edit-button {
+  background-color: #f0ad4e;
+  color: white;
+}
+
+.edit-button:hover {
+  background-color: #ec971f;
+}
+
+.delete-button {
+  background-color: #d9534f;
+  color: white;
+}
+
+.delete-button:hover {
+  background-color: #c9302c;
+}
+
+.save-button {
+  background-color: #5cb85c;
+  color: white;
+}
+
+.save-button:hover {
+  background-color: #449d44;
+}
+
+.cancel-button {
+  background-color: #777;
+  color: white;
+}
+
+.cancel-button:hover {
+  background-color: #555;
+}
+
+.empty-message {
+  color: #888;
+  font-style: italic;
+  margin-top: 2rem;
 }
